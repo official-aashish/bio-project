@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neuron Simulator &amp; Brain–AI Explorer</title>
+  <meta name="description" content="Interactive companion to the biology paper 'AI Inspired by the Human Brain' — featuring a biological neuron visualizer, artificial neuron calculator, brain region explorer, comparison table, and viva quiz.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-content">
+        <span class="logo-icon">🧠</span>
+        <div>
+          <h1 class="site-title">Neuron Simulator &amp; Brain–AI Explorer</h1>
+          <p class="site-subtitle">Interactive companion to: <em>AI Inspired by the Human Brain</em></p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== TAB NAV ===================== -->
+  <nav class="tab-nav" id="tab-nav" aria-label="Main navigation">
+    <div class="container">
+      <div class="nav-scroll">
+        <button class="tab-btn active" data-tab="neuron-viz" id="btn-neuron-viz">
+          <span class="tab-icon">🧬</span>
+          <span class="tab-label">Biological Neuron</span>
+          <span class="tab-ref">Sec. IV</span>
+        </button>
+        <button class="tab-btn" data-tab="neuron-calc" id="btn-neuron-calc">
+          <span class="tab-icon">⚙️</span>
+          <span class="tab-label">Neuron Calculator</span>
+          <span class="tab-ref">Sec. V-A</span>
+        </button>
+        <button class="tab-btn" data-tab="brain-explorer" id="btn-brain-explorer">
+          <span class="tab-icon">🧠</span>
+          <span class="tab-label">Brain Explorer</span>
+          <span class="tab-ref">Table I</span>
+        </button>
+        <button class="tab-btn" data-tab="comparison" id="btn-comparison">
+          <span class="tab-icon">📊</span>
+          <span class="tab-label">Comparison</span>
+          <span class="tab-ref">Table III</span>
+        </button>
+        <button class="tab-btn" data-tab="quiz" id="btn-quiz">
+          <span class="tab-icon">❓</span>
+          <span class="tab-label">Quiz</span>
+          <span class="tab-ref">Viva Prep</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================== MAIN ===================== -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- ================================================
+           SECTION 1 — BIOLOGICAL NEURON VISUALIZER
+           Maps to: Section IV of the paper
+           ================================================ -->
+      <section id="section-neuron-viz" class="tab-section active" aria-labelledby="h-neuron-viz">
+        <div class="section-header">
+          <div class="section-title-group">
+            <h2 id="h-neuron-viz">Biological Neuron Visualizer</h2>
+            <p class="section-desc">
+              Explore the full anatomy of a myelinated neuron. Click <strong>Fire!</strong> to
+              simulate an action potential travelling down the axon via saltatory conduction.
+              Hover over any part for details.
+            </p>
+          </div>
+          <span class="section-badge">Section IV</span>
+        </div>
+
+        <div class="card">
+          <!-- SVG injected by main.js -->
+          <div class="neuron-svg-wrap" id="neuron-svg-wrap"></div>
+
+          <div class="neuron-controls">
+            <button class="btn btn-primary" id="fire-btn">⚡ Fire Action Potential</button>
+            <button class="btn btn-ghost"   id="reset-btn">↺ Reset</button>
+            <div class="ap-status">
+              <span class="status-dot ready" id="status-dot"></span>
+              <span id="ap-status-text">Ready — click "Fire!" to begin</span>
+            </div>
+          </div>
+
+          <!-- Legend injected by main.js -->
+          <div class="neuron-legend" id="neuron-legend"></div>
+        </div>
+
+        <div class="two-col">
+          <div class="info-card">
+            <h3>⚡ What is an Action Potential?</h3>
+            <p>An electrical impulse fired when a neuron's membrane potential exceeds the
+              <strong>threshold (~−55 mV)</strong>. It obeys the all-or-nothing law — the neuron
+              either fires fully or not at all. Saltatory conduction allows it to
+              <em>jump</em> between nodes of Ranvier, reaching speeds up to 120 m/s.</p>
+          </div>
+          <div class="info-card">
+            <h3>🤖 AI Connection (Section V)</h3>
+            <p>This threshold-and-fire mechanism directly inspired the <strong>activation
+              function</strong> in artificial neurons. The early Perceptron used a binary step
+              function; modern deep networks use smooth variants — <em>sigmoid</em>, <em>ReLU</em>,
+              and <em>tanh</em> — explored in the next tab.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================
+           SECTION 2 — ARTIFICIAL NEURON CALCULATOR
+           Maps to: Section V-A of the paper
+           ================================================ -->
+      <section id="section-neuron-calc" class="tab-section" aria-labelledby="h-neuron-calc">
+        <div class="section-header">
+          <div class="section-title-group">
+            <h2 id="h-neuron-calc">Artificial Neuron Calculator</h2>
+            <p class="section-desc">
+              Compute ŷ&nbsp;=&nbsp;f(w₁x₁ + w₂x₂ + b) live. Adjust the sliders to see the
+              formal neuron model from your paper work in real time.
+            </p>
+          </div>
+          <span class="section-badge">Section V-A</span>
+        </div>
+
+        <div class="calc-grid">
+          <!-- Left: sliders -->
+          <div class="card">
+            <h3 class="card-title">Inputs &amp; Weights</h3>
+            <!-- Sliders injected by main.js -->
+            <div id="calc-sliders"></div>
+            <div class="input-row" style="margin-top:4px">
+              <label for="activation-fn">Activation Function</label>
+              <select id="activation-fn" class="select-input">
+                <option value="sigmoid">Sigmoid  —  σ(z) = 1 / (1 + e⁻ᶻ)</option>
+                <option value="relu">ReLU  —  f(z) = max(0, z)</option>
+                <option value="tanh">Tanh  —  f(z) = tanh(z)</option>
+                <option value="step">Step (Heaviside)  —  f(z) = 1 if z ≥ 0</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Right: math + graph -->
+          <div class="calc-right-col">
+            <div class="card">
+              <h3 class="card-title">Step-by-Step Computation</h3>
+              <div id="math-steps"></div>
+              <div class="output-row">
+                <span class="output-label">Output ŷ =</span>
+                <span class="output-value" id="output-value">—</span>
+                <div class="output-track">
+                  <div class="output-fill" id="output-fill"></div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <h3 class="card-title">Activation Function Graph</h3>
+              <canvas id="act-canvas" width="420" height="185" aria-label="Activation function graph"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================
+           SECTION 3 — BRAIN REGION EXPLORER
+           Maps to: Table I of the paper
+           ================================================ -->
+      <section id="section-brain-explorer" class="tab-section" aria-labelledby="h-brain-explorer">
+        <div class="section-header">
+          <div class="section-title-group">
+            <h2 id="h-brain-explorer">Brain Region ↔ AI Analogue Explorer</h2>
+            <p class="section-desc">
+              Click any glowing region on the brain diagram to reveal its biological function and
+              the AI architecture it inspired — directly mapping to Table&nbsp;I of the paper.
+            </p>
+          </div>
+          <span class="section-badge">Table I</span>
+        </div>
+
+        <div class="explorer-grid">
+          <!-- Brain SVG -->
+          <div class="card brain-card">
+            <!-- SVG injected by main.js -->
+            <div id="brain-svg-wrap"></div>
+            <p class="hint-text">👆 Click a glowing region or use the buttons below</p>
+          </div>
+
+          <!-- Info panel -->
+          <div class="brain-info-panel" id="brain-info-panel">
+            <div id="brain-placeholder">
+              <div class="placeholder-icon">🧠</div>
+              <p>Select a brain region from the diagram to explore its function and AI analogue.</p>
+            </div>
+            <div id="brain-info-content" style="display:none"></div>
+          </div>
+        </div>
+
+        <!-- Region quick-buttons injected by main.js -->
+        <div class="region-buttons" id="region-buttons"></div>
+      </section>
+
+      <!-- ================================================
+           SECTION 4 — COMPARISON TABLE
+           Maps to: Table III of the paper
+           ================================================ -->
+      <section id="section-comparison" class="tab-section" aria-labelledby="h-comparison">
+        <div class="section-header">
+          <div class="section-title-group">
+            <h2 id="h-comparison">Brain vs. AI — Comparison Table</h2>
+            <p class="section-desc">
+              Key similarities and differences between the biological brain and artificial neural
+              networks. Click column headers to sort; type to filter. Corresponds to Table&nbsp;III.
+            </p>
+          </div>
+          <span class="section-badge">Table III</span>
+        </div>
+
+        <div class="card">
+          <div class="table-toolbar">
+            <input type="text" id="table-filter" placeholder="🔍 Search features…"
+                   class="search-input" aria-label="Filter table rows">
+            <span class="row-count" id="row-count">12 rows</span>
+          </div>
+          <div class="table-scroll">
+            <table class="comp-table" id="comp-table">
+              <thead>
+                <tr>
+                  <th class="sortable" data-col="0">Feature <span class="sort-arrow">⇅</span></th>
+                  <th class="sortable" data-col="1">Biological Brain <span class="sort-arrow">⇅</span></th>
+                  <th class="sortable" data-col="2">Artificial Neural Network <span class="sort-arrow">⇅</span></th>
+                  <th class="sortable" data-col="3">Edge <span class="sort-arrow">⇅</span></th>
+                </tr>
+              </thead>
+              <!-- Rows injected by main.js -->
+              <tbody id="comp-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================
+           SECTION 5 — QUIZ / VIVA PRACTICE
+           ================================================ -->
+      <section id="section-quiz" class="tab-section" aria-labelledby="h-quiz">
+        <div class="section-header">
+          <div class="section-title-group">
+            <h2 id="h-quiz">Viva Practice Quiz</h2>
+            <p class="section-desc">
+              10 multiple-choice questions covering the key concepts from your paper —
+              ideal preparation for viva voce examination questions.
+            </p>
+          </div>
+          <span class="section-badge">Viva Prep</span>
+        </div>
+
+        <div class="quiz-grid">
+          <!-- Main quiz card — content injected by main.js -->
+          <div class="card quiz-card" id="quiz-main"></div>
+
+          <!-- Sidebar -->
+          <div class="quiz-sidebar">
+            <div class="card score-card">
+              <div class="score-title">Score</div>
+              <div class="score-big" id="score-display">0 / 0</div>
+              <div class="score-pct"  id="score-pct">—</div>
+            </div>
+            <div class="card">
+              <h3 class="card-title" style="font-size:0.82rem;margin-bottom:12px">Topics Covered</h3>
+              <!-- Topic rows injected by main.js -->
+              <div id="topic-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /.container -->
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>Presentation companion for <em>"AI Inspired by the Human Brain"</em> &nbsp;·&nbsp; Biology Project</p>
+    </div>
+  </footer>
+
+  <!-- Global tooltip (positioned by JS) -->
+  <div class="tooltip" id="tooltip" role="tooltip" aria-hidden="true"></div>
+
+  <script src="main.js"></script>
+</body>
+</html>
